@@ -37,9 +37,9 @@ JSON-LD, FAQ, sitemap i llms.txt sami usklade kad se promeni podatak.
 
 | Stranica | Glavne fraze |
 | --- | --- |
-| `/` | stanovi u novogradnji Vrnjačka Banja, novogradnja Vrnjačka Banja, stanovi Vrnjačka Banja |
-| `/stanovi` | prodaja stanova Vrnjačka Banja, stanovi na prodaju Vrnjačka Banja, osnove stanova |
-| `/stanovi/stan-N` | stan [površina] m² Vrnjačka Banja, stan sa terasom, stan sa jednom / dve spavaće sobe |
+| `/` | **novogradnja Vrnjačka Banja** (tačno tako, na početku naslova), stanovi u novogradnji Vrnjačka Banja, stanovi Vrnjačka Banja |
+| `/stanovi` | **prodaja stanova Vrnjačka Banja** (na početku naslova), dvosobni / trosobni stanovi Vrnjačka Banja |
+| `/stanovi/stan-N` | dvosoban / trosoban stan [površina] m² Vrnjačka Banja, stan sa terasom |
 | `/` — česta pitanja | cena stanova Vrnjačka Banja, garaža, završetak gradnje, izdavanje stana |
 | `/en` | apartments for sale Vrnjačka Banja, new build Serbia spa town |
 | `/ru` | квартиры Врнячка-Баня, новостройка Сербия, недвижимость в Сербии |
@@ -47,6 +47,18 @@ JSON-LD, FAQ, sitemap i llms.txt sami usklade kad se promeni podatak.
 Konkurencija u pretrazi (novembar 2026): portali (4zida, Nekretnine.rs, Halo oglasi, Oglasi.rs) i projekti
 Serenity Residence, Raj Residence, Tesla Palace, Buket, Diamond Home. Portali drže prva mesta za opšte fraze, pa je
 plan: zgrada mora biti **i na portalima** (sa linkom ka sajtu), a sajt preuzima brendirane, dugačke i AI upite.
+
+## Pravilo za naslove (naučeno sa VIP Home, Požarevac)
+
+Na prvoj strani Google-a za „novogradnja vrnjacka banja“ i „prodaja stanova vrnjacka banja“ **svaki** rezultat ima
+tu frazu u naslovu, u osnovnom obliku („Novogradnja Vrnjačka Banja“, „Prodaja stanova Vrnjačka Banja“), ne u padežu
+(„u Vrnjačkoj Banji“). Isto radi viphome.rs, koji je na prvoj strani za „novogradnja pozarevac“ i
+„prodaja stanova pozarevac“: „Prodaja Stanova Požarevac - Novogradnja 2025“, „Stan 4 - četvorosoban stan 89.56m²“.
+Zato: fraza na početku naslova, nominativ, struktura stana rečima, telefon na kraju opisa.
+
+Šta VIP Home ima van koda, a ACIKO još nema: sajt star od septembra 2025, stranica projekta i investitora na
+Novi Kvadrat (novikvadrat.rs), pominjanje u članku gradnja.rs o gradilištima u gradu, firma na CompanyWall-u,
+redovne Instagram objave sa strukturom i kvadraturom stana. Google Business profil nema ni on.
 
 ## Stanje 29. 11. 2026. (sajt star ~7 dana)
 
@@ -71,7 +83,7 @@ Google, Srbija, bez personalizacije:
 4. **Google Business profil** za zgradu (kategorija npr. „Stambeni kompleks“ / „Housing development“): ista adresa i telefon kao na sajtu, link na sajt, 3D prikazi, fotografije sa gradilišta, redovne objave. Ovo nosi rezultate na mapi za „stanovi Vrnjačka Banja“. Posle toga link profila u `site.sameAs`.
 5. **Oglasi na portalima** (4zida — stranica projekta novogradnje, Nekretnine.rs, Halo oglasi, City Expert, KupujemProdajem): svaki slobodan stan, ista adresa, link na stranicu tog stana na sajtu.
 6. **Cene na sajtu**: konkurencija objavljuje cene (npr. „od 1.450 €/m² + PDV“). Bez cene ne pojavljujemo se u upitima „cena stanova Vrnjačka Banja“ i AI poređenjima. Predlog: bar „cene od … €/m²“ ili cena po stanu — odluka investitora.
-7. **Struktura stana** (dvosoban / trosoban / jednoiposoban): ljudi najčešće traže baš tako („dvosoban stan Vrnjačka Banja“). Kad investitor potvrdi kako se stanovi vode, dodati u naslove i kartice.
+7. **Struktura stana** — urađeno po pravilu spavaće sobe + dnevni boravak (1 spavaća = dvosoban, 2 = trosoban), kao na VIP Home: naslovi, opisi, stranica stana, llms.txt (`apartments.structure`, `apartments.detail.rooms`). Investitor da potvrdi; ako neki stan vodi kao jednoiposoban / dvoiposoban (npr. Stan 13 ili Stan 7), treba dodati posebno polje po stanu.
 8. **Linkovi sa drugih sajtova**: lokalni portali Vrnjačke Banje, Kraljeva i Kruševca (vest o početku gradnje, završetku krova…), portali o nekretninama, za ruski jezik — portali i Telegram kanali za Ruse u Srbiji.
 9. **Novi sadržaj** (posebne stranice): „Kupovina stana u Vrnjačkoj Banji — vodič“, „Izdavanje stana u Banji: šta treba znati“, mesečni izveštaj sa gradilišta sa fotografijama, „Покупка квартиры в Сербии иностранцем“ za ruski jezik. Svež sadržaj sa činjenicama je ono što AI asistenti citiraju.
 10. **Društvene mreže i video**: Instagram/Facebook profil, YouTube video zgrade (3D prolaz, dron sa gradilišta).

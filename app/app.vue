@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import { contact } from '~/data/contact'
 import { absoluteUrl, site } from '~/data/site'
 
 const { t } = useI18n()
+// Opis u pretrazi završava brojem telefona (može da se pozove direktno iz rezultata na telefonu)
+const description = () => t('meta.description', { phone: contact.phoneDisplay })
 // lang, canonical, hreflang (sr / en / ru / x-default), og:url i og:locale za svaku stranicu
 const i18nHead = useLocaleHead({ seo: true })
 
@@ -15,9 +18,9 @@ useHead(() => ({
 // og:image mora biti pun URL sa domenom, inače se slika ne vidi kad se link podeli na Viberu, WhatsApp-u, Facebook-u.
 useSeoMeta({
   title: () => t('meta.title'),
-  description: () => t('meta.description'),
+  description,
   ogTitle: () => t('meta.title'),
-  ogDescription: () => t('meta.description'),
+  ogDescription: description,
   ogType: 'website',
   ogSiteName: site.name,
   ogImage: () => ({

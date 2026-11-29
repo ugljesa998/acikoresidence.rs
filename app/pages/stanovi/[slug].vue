@@ -90,6 +90,7 @@ const seo = computed(() => ({
   area: formatArea(apartment.area),
   floor: floorLabel.value,
   bedrooms: t('apartments.bedrooms', apartment.bedrooms),
+  structure: t('apartments.structure', apartment.bedrooms), // dvosoban / trosoban — tako ljudi i traže stan
   terrace: formatArea(apartment.terrace),
 }))
 
@@ -139,7 +140,7 @@ useJsonLd('page', () => [
             <StatusBadge :number="apartment.number" />
             <p class="pdp__meta">
               <span>{{ floorLabel }}</span>
-              <span>{{ t('apartments.bedrooms', apartment.bedrooms) }}</span>
+              <span>{{ t('apartments.detail.rooms', apartment.bedrooms) }}</span>
               <span>{{ t('apartments.terrace', { n: formatArea(apartment.terrace) }) }}</span>
             </p>
           </div>

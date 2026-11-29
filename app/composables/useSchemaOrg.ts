@@ -57,10 +57,15 @@ export function useSchemaOrg() {
   const pageUrl = (path: string) => absoluteUrl(localePath(path))
   const formatArea = (n: number) =>
     new Intl.NumberFormat(lang(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)
+  const siteDescription = () => t('meta.description', { phone: contact.phoneDisplay })
 
-  /** Prodavac: ime, logo, kontakt prodaje na tri jezika. */
+  /**
+   * Prodavac: ime, logo, adresa sa koordinatama, kontakt prodaje na tri jezika.
+   * RealEstateAgent (vrsta LocalBusiness-a), ne samo Organization: Google ga tako vezuje za mesto (Vrnjačka Banja)
+   * i za lokalne upite, isto kao Google Business profil sa istom adresom i telefonom.
+   */
   const organization = (): Node => ({
-    '@type': 'Organization',
+    '@type': 'RealEstateAgent',
     '@id': schemaIds.organization,
     name: site.name,
     alternateName: site.alternateNames,
@@ -68,6 +73,13 @@ export function useSchemaOrg() {
     logo: { '@type': 'ImageObject', url: absoluteUrl(site.logo), width: 180, height: 180 },
     image: absoluteUrl(site.ogImage.src),
     address: postalAddress(),
+    geo: { '@type': 'GeoCoordinates', latitude: building.lat, longitude: building.lon },
+    hasMap: building.mapsUrl,
+    areaServed: {
+      '@type': 'City',
+      name: site.address.city,
+      sameAs: 'https://en.wikipedia.org/wiki/Vrnja%C4%8Dka_Banja',
+    },
     ...(contact.phone ? { telephone: contact.phone } : {}),
     ...(contact.email ? { email: contact.email } : {}),
     contactPoint: {
@@ -87,7 +99,7 @@ export function useSchemaOrg() {
     url: site.url,
     name: site.name,
     alternateName: site.alternateNames,
-    description: t('meta.description'),
+    description: siteDescription(),
     inLanguage: lang(),
     publisher: { '@id': schemaIds.organization },
   })
@@ -99,7 +111,7 @@ export function useSchemaOrg() {
       '@type': 'ApartmentComplex',
       '@id': schemaIds.residence,
       name: site.name,
-      description: t('meta.description'),
+      description: siteDescription(),
       url: pageUrl('/'),
       address: postalAddress(),
       geo: { '@type': 'GeoCoordinates', latitude: building.lat, longitude: building.lon },

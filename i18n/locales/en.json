@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Apartments for Sale in Vrnjačka Banja, Serbia {'|'} ACIKO Residence",
-    "description": "New-build apartments for sale in Vrnjačka Banja, Serbia: 16 units of 38–65 m² on Kneza Miloša Street. See floor plans, room areas and available apartments."
+    "description": "New-build apartments for sale in Vrnjačka Banja, Serbia: 16 one- and two-bedroom units, 38–65 m², Kneza Miloša St. Floor plans and availability, tel. {phone}"
   },
   "nav": {
     "apartments": "Apartments",
@@ -109,6 +109,7 @@
     "unit": "Apartment {n}",
     "area": "{n} m²",
     "bedrooms": "1 bedroom | 2 bedrooms",
+    "structure": "one-bedroom | two-bedroom",
     "terrace": "terrace {n} m²",
     "planAlt": "Floor plan of apartment {n}, {floor}",
     "floors": {
@@ -141,8 +142,9 @@
     },
     "detail": {
       "back": "All apartments",
-      "metaTitle": "Apartment {n} for Sale, {area} m² — Vrnjačka Banja {'|'} ACIKO Residence",
-      "metaTitleSold": "Apartment {n}, {area} m² (sold) — Vrnjačka Banja {'|'} ACIKO Residence",
+      "rooms": "1 bedroom | 2 bedrooms",
+      "metaTitle": "Apartment {n}: {structure}, {area} m² for Sale — Vrnjačka Banja {'|'} ACIKO Residence",
+      "metaTitleSold": "Apartment {n}: {structure}, {area} m² (sold) — Vrnjačka Banja {'|'} ACIKO Residence",
       "metaDescription": "Apartment {n} in the new ACIKO Residence building in Vrnjačka Banja, Serbia: {area} m², {floor}, {bedrooms}, terrace {terrace} m². Floor plan, room areas and a price inquiry.",
       "metaDescriptionSold": "Apartment {n} in ACIKO Residence, Vrnjačka Banja, has been sold: {area} m², {floor}, {bedrooms}. See the floor plan and available apartments with a similar layout.",
       "zoom": "Enlarge the image",

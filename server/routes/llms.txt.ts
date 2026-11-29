@@ -12,6 +12,8 @@ import { absoluteUrl, site } from '../../app/data/site'
 const FLOOR_SR: Record<FloorKey, string> = { f1: 'I sprat', f2: 'II sprat', f3: 'III sprat', ph: 'povučeni sprat' }
 const FLOOR_EN: Record<FloorKey, string> = { f1: '1st floor', f2: '2nd floor', f3: '3rd floor', ph: 'set-back top floor' }
 const STATUS_SR = { available: 'slobodan', reserved: 'rezervisan', sold: 'prodat' } as const
+// Kako se u Srbiji vodi stan: spavaće sobe + dnevni boravak (isto kao „apartments.structure“ u prevodima)
+const STRUCTURE_SR = { 1: 'dvosoban', 2: 'trosoban' } as const
 const PLACE_SR: Record<string, string> = {
   shop: 'prodavnica', bus: 'autobuska stanica', hall: 'sportska hala', pharmacy: 'apoteka',
   supermarket: 'supermarket', bridge: 'Most ljubavi', health: 'Dom zdravlja', spring: 'izvor mineralne vode',
@@ -44,7 +46,7 @@ export default defineEventHandler((event) => {
 
   const rows = apartments.map((a) => {
     const link = url(`/stanovi/${apartmentSlug(a.number)}`)
-    return `| [Stan ${a.number}](${link}) | ${FLOOR_SR[a.floor]} | ${sr(a.area)} m² | ${a.bedrooms} | ${sr(a.terrace)} m² | ${STATUS_SR[statusOf(a.number)]} |`
+    return `| [Stan ${a.number}](${link}) | ${FLOOR_SR[a.floor]} | ${sr(a.area)} m² | ${STRUCTURE_SR[a.bedrooms]} (${a.bedrooms}) | ${sr(a.terrace)} m² | ${STATUS_SR[statusOf(a.number)]} |`
   })
 
   const walk = nearby.map((p) => `${PLACE_SR[p.key]} ${Math.round(p.walkMeters / 80)} min`).join(', ')
@@ -61,7 +63,7 @@ Zvanični sajt prodaje: ${site.url} (srpski), ${url('/en')} (English), ${url('/r
 - Adresa: ${address} ([Google mape](${building.mapsUrl}); koordinate ${building.lat}, ${building.lon})
 - Zgrada: podrum, prizemlje, tri sprata i povučeni sprat; ${project.unitsPerFloor} stana po spratu, ukupno ${project.units} stanova
 - Površine: od ${sr(project.minArea)} do ${sr(project.maxArea)} m² neto; terase do ${sr(project.maxTerrace)} m² (povučeni sprat)
-- Struktura: dnevni boravak sa kuhinjom, jedna ili dve spavaće sobe, kupatilo, terasa
+- Struktura: dvosobni stanovi (dnevni boravak sa kuhinjom i jedna spavaća soba) i trosobni (dve spavaće sobe), kupatilo, terasa
 - Garaža: postoji; garažno mesto se može tražiti uz upit
 - Gradnja: zidovi od klima bloka, termoizolovana fasada, aluminijumska stolarija
 - Grejanje i hlađenje: podno grejanje i klima uređaji u svim stanovima
@@ -78,7 +80,7 @@ Zvanični sajt prodaje: ${site.url} (srpski), ${url('/en')} (English), ${url('/r
 
 ## Stanovi
 
-| Stan | Sprat | Površina (neto) | Spavaće sobe | Terasa | Stanje |
+| Stan | Sprat | Površina (neto) | Struktura (spavaće sobe) | Terasa | Stanje |
 | --- | --- | --- | --- | --- | --- |
 ${rows.join('\n')}
 

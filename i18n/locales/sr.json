@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Stanovi u novogradnji, Vrnjačka Banja {'|'} ACIKO Residence",
-    "description": "Prodaja stanova u novogradnji u Vrnjačkoj Banji: 16 stanova od 38 do 65 m² u ulici Kneza Miloša. Pogledajte osnove, površine i slobodne stanove."
+    "title": "Novogradnja Vrnjačka Banja — prodaja stanova {'|'} ACIKO Residence",
+    "description": "Novogradnja Vrnjačka Banja: 16 dvosobnih i trosobnih stanova, 38–65 m², ulica Kneza Miloša, završetak jun 2027. Osnove i slobodni stanovi, tel. {phone}"
   },
   "nav": {
     "apartments": "Stanovi",
@@ -109,6 +109,7 @@
     "unit": "Stan {n}",
     "area": "{n} m²",
     "bedrooms": "1 spavaća soba | 2 spavaće sobe",
+    "structure": "dvosoban | trosoban",
     "terrace": "terasa {n} m²",
     "planAlt": "Osnova stana {n}, {floor}",
     "floors": {
@@ -136,15 +137,16 @@
       "title": "Stanovi u Vrnjačkoj Banji",
       "lead": "{n} stanova od {min} do {max} m², po četiri na spratu, u ulici Kneza Miloša. Izaberite stan da vidite osnovu, površine po prostorijama i da pošaljete upit baš za njega.",
       "back": "Početna",
-      "metaTitle": "Prodaja stanova u Vrnjačkoj Banji — osnove i površine",
-      "metaDescription": "Kompletna ponuda novogradnje u Vrnjačkoj Banji: {n} stanova od {min} do {max} m², slobodnih {free}. Osnove, površine po prostorijama i upit za svaki stan."
+      "metaTitle": "Prodaja stanova Vrnjačka Banja — dvosobni i trosobni stanovi",
+      "metaDescription": "Prodaja stanova u novogradnji, Vrnjačka Banja: {n} dvosobnih i trosobnih stanova od {min} do {max} m², slobodnih {free}. Osnove, površine po prostorijama i upit za cenu."
     },
     "detail": {
       "back": "Svi stanovi",
-      "metaTitle": "Stan {n} na prodaju, {area} m² — Vrnjačka Banja {'|'} ACIKO Residence",
-      "metaTitleSold": "Stan {n}, {area} m² (prodat) — Vrnjačka Banja {'|'} ACIKO Residence",
-      "metaDescription": "Stan {n} u novogradnji ACIKO Residence u Vrnjačkoj Banji: {area} m², {floor}, {bedrooms}, terasa {terrace} m². Osnova, površine po prostorijama i upit za cenu.",
-      "metaDescriptionSold": "Stan {n} u novogradnji ACIKO Residence u Vrnjačkoj Banji je prodat: {area} m², {floor}, {bedrooms}. Pogledajte osnovu i slobodne stanove sličnog rasporeda.",
+      "rooms": "dvosoban, 1 spavaća soba | trosoban, 2 spavaće sobe",
+      "metaTitle": "Stan {n}: {structure} stan {area} m², Vrnjačka Banja {'|'} ACIKO Residence",
+      "metaTitleSold": "Stan {n}: {structure} stan {area} m² (prodat), Vrnjačka Banja {'|'} ACIKO Residence",
+      "metaDescription": "Stan {n}, {structure} stan {area} m² na prodaju u novogradnji ACIKO Residence, Vrnjačka Banja: {floor}, {bedrooms}, terasa {terrace} m². Osnova, površine po prostorijama i upit za cenu.",
+      "metaDescriptionSold": "Stan {n}, {structure} stan {area} m² u novogradnji ACIKO Residence u Vrnjačkoj Banji, je prodat ({floor}, {bedrooms}). Pogledajte slobodne stanove sličnog rasporeda.",
       "zoom": "Uvećajte sliku",
       "close": "Zatvorite",
       "zoomHintIn": "Dodirnite list da ga uvećate",
