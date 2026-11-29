@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { floors } from '~/data/apartments'
+import { heroPlaceholder } from '~/data/heroPlaceholder'
 import { project } from '~/data/project'
 
 // Hero (arhitektonski stil): fotografija zgrade od samog vrha preko celog ekrana; header je providan preko nje.
@@ -32,6 +33,13 @@ const sources = [
 ]
 const fallback = img(HERO.src, { width: 1280, quality: 80 })
 
+// Mutna mala verzija iste slike (~0,5 KB, ugrađena u HTML) stoji ispod prave dok se ona učitava, pa se od prvog
+// trenutka vide boje fotografije umesto crne podloge. Pravi je scripts/hero-placeholder.mjs.
+const placeholder = {
+  '--lqip-d': `url(${heroPlaceholder.desktop})`,
+  '--lqip-m': `url(${heroPlaceholder.mobile})`,
+}
+
 useHead({
   link: [
     { key: 'hero-mobile', rel: 'preload', as: 'image', type: 'image/avif', media: MOBILE_MEDIA, imagesrcset: srcset(HERO_MOBILE, 'avif'), imagesizes: '100vw', fetchpriority: 'high' },
@@ -48,7 +56,7 @@ const stats = computed(() => [
 
 <template>
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__media">
+    <div class="hero__media" :style="placeholder">
       <!-- Telefon: uspravna slika; tablet i računar: široka (izvori i preload su u <script>) -->
       <picture>
         <source v-for="s in sources" :key="s.key" :media="s.media" :type="s.type" :srcset="s.srcset" sizes="100vw" />
@@ -105,6 +113,17 @@ const stats = computed(() => [
   position: absolute;
   inset: 0;
   z-index: -2;
+}
+
+/* Mutna mala verzija slike ispod prave (vidi `placeholder` u <script>); isti kadar kao fotografija */
+.hero__media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--lqip-d) 58% 50% / cover no-repeat;
+  filter: blur(28px);
+  transform: scale(1.12);
 }
 
 .hero__media :deep(picture),
@@ -290,10 +309,16 @@ const stats = computed(() => [
     inset: -16% 0 16%;
   }
 
-  .hero__media :deep(.hero__img) {
+  .hero__media :deep(.hero__img),
+  .hero__media::before {
     object-position: 50% 50%;
     -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
     mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  }
+
+  .hero__media::before {
+    background-image: var(--lqip-m);
+    background-position: 50% 50%;
   }
 
   /* Tekst ide preko cele širine fotografije, pa je zatamnjenje odozdo jače i seže više */

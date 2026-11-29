@@ -54,6 +54,12 @@ if (site.gtmId && !import.meta.dev) {
   })
 }
 
+// Uvodna maska (components/SiteLoader.vue): skripta mora biti prva u <head>, pre prvog crtanja stranice,
+// da maska bude tu od prvog trenutka (inače bi se na tren videla stranica bez slike). Vidi utils/loader.ts.
+useHead({
+  script: [{ key: 'loader', innerHTML: loaderBootScript(), tagPriority: 'critical' }],
+})
+
 // Strukturisani podaci na svakoj stranici: prodavac, sajt i zgrada (composables/useSchemaOrg.ts)
 const schema = useSchemaOrg()
 useJsonLd('site', () => [schema.organization(), schema.website(), schema.residence()])
@@ -61,6 +67,7 @@ useJsonLd('site', () => [schema.organization(), schema.website(), schema.residen
 
 <template>
   <div>
+    <SiteLoader />
     <NuxtRouteAnnouncer />
     <SiteHeader />
     <main>

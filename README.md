@@ -32,6 +32,8 @@ npm run dev        # http://localhost:3000
 | boje, fontove, razmake, animacije        | `app/assets/css/tokens.css`             |
 | stavke glavnog menija                    | `app/composables/useNavigation.ts`      |
 | logo, favicon, slike                     | `public/brand/`, `public/favicon.ico`, `public/images/` |
+| hero fotografiju na početnoj             | `public/images/hero.jpg` / `hero-mobile.jpg`, pa `node scripts/hero-placeholder.mjs` (mutna verzija dok se učitava) |
+| uvodnu masku sa logom pri učitavanju     | `app/components/SiteLoader.vue` (izgled), `app/utils/loader.ts` (kada i koliko traje) |
 
 ## Struktura
 

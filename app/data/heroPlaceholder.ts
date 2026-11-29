@@ -1,0 +1,6 @@
+// Sitne mutne verzije hero fotografija (prave ih scripts/hero-placeholder.mjs — ne menjati ručno).
+// Prikazuju se ispod prave slike dok se ona učitava (components/HeroSection.vue).
+export const heroPlaceholder = {
+  desktop: 'data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAADQBQCdASogABAAPt1cpkyopSOiMAgBEBuJbACdLwGUApwGuBpAmdhh0Y3ZLFr5YMv5q5EeR8MAAP7c99OiCrghzZkj36lFxCbC0FWg2yQH0WLKxe5dWbqaYG9QtAtCXLKMdymlrK3W6KE1S3GekyptNhs5izgIK0kgnTv2M6xlXd20IqAEH9BzshzIt4uWFQxXpFlk+xtf8fRB65XJCIqZuZQHzzthFc5Uzv1arm1i2QT7vnRMvfQxLT/Z/uJUUl8ygpORdSKZZ3fSPcRE5s195lYnWqXCWfoWxUCOd/2lVzTq/8VUUCsgAAA=',
+  mobile: 'data:image/webp;base64,UklGRlgBAABXRUJQVlA4IEwBAABwCACdASoUACsAPt1cqE8opKOiKrgMARAbiWwAnTKEgbSA8a9AAqGLeA446uqemBtMnfhKKkAuPMKvDB+6NTSN+lzf1ZGyvzwOVywAAP7zB3fIroxvlTdJghzIsLEmRICHW3jucw5tfKYBpH2PNInMmnnk0oHyCo5UnPtOp6L9v0OtuwQ/2JgFIo/MuyQHZSysG3Xy3o+k4BKm29bwYjWsXTmqI61CEWfci8tiCTTHDfx2vY6AEt1uxYhF0XU0rLJfSgkPJMLf2zFDWmP6nXeJ1syEXJ/NybLHtQsYGATGexlu8WMCawqu6rflyNzatuXeqg1w2KLA2Fv+hy+DXjh4BYBmMOH9J9Zso6j/snJOc/Hxun8yr6X0hOaK1cbYGnDCbwYFs32/+bJUIpyCGN/+WHOvaxmYu+LoHjG7pr0aA6bh5NIg3nE4Ug+gAA==',
+} as const

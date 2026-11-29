@@ -133,6 +133,7 @@
   --z-actionbar: 40;
   --z-consent: 45; /* baner za kolačiće: iznad donje trake, ispod headera i menija */
   --z-header: 50;
+  --z-loader: 100; /* uvodna maska pri učitavanju (components/SiteLoader.vue): iznad svega */
 }
 
 @media (max-width: 560px) {
