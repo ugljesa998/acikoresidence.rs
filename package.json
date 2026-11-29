@@ -9,7 +9,8 @@
     "preview": "nuxt preview",
     "start": "node .output/server/index.mjs",
     "postinstall": "nuxt prepare",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@nuxt/fonts": "^1.2.0",

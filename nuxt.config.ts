@@ -40,6 +40,12 @@ export default defineNuxtConfig({
     locales: locales.map((l) => ({ ...l })), // spisak jezika je u app/data/site.ts (koristi ga i sitemap.xml)
     // Mnogi u Srbiji imaju browser na engleskom, pa ne preusmeravamo automatski.
     detectBrowserLanguage: false,
+    // Prevodi jezika stranice idu u sam HTML, umesto da ih browser posle traži posebnim zahtevom
+    // (/_i18n/…/messages.json). Kad taj zahtev ne uspe — a Google-ov renderer to ume — stranica se
+    // prikaže sa ključevima umesto teksta: Google je tako indeksirao Stan 4 sa naslovom
+    // „apartments.detail.metaTitle“. Ceo jezik je ~15 KB (gzip ~5 KB), pa ga ne skraćujemo
+    // (stripMessagesPayload bi izbacio i tekstove koji se vide tek na klik: lightbox, greške u formi).
+    experimental: { preload: true, stripMessagesPayload: false },
   },
 
   // Fontovi se preuzimaju i serviraju lokalno; ćirilica je uključena zbog ruskog.

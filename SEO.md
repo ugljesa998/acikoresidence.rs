@@ -18,6 +18,10 @@ ali i kad pita ChatGPT, Gemini, Perplexity ili Claude (GEO, *generative engine o
 | `/robots.txt` sa sitemap-om i dozvolom za AI botove | `server/routes/robots.txt.ts` | GPTBot, ClaudeBot, PerplexityBot, Google-Extended… smeju da čitaju sajt |
 | `/llms.txt` — sažetak za AI (činjenice + tabela stanova) | `server/routes/llms.txt.ts` | Tačni podaci za AI odgovore; generiše se iz `app/data` |
 | `alt` tekst na slikama galerije | `app/components/GallerySection.vue` | Google slike |
+| Prevodi ugrađeni u HTML (`i18n.experimental.preload`) | `nuxt.config.ts` | Bez ovoga, kad Google-ovom rendereru ne uspe zahtev `/_i18n/…/messages.json`, cela stranica postane ključevi („apartments.unit“) — tako je Stan 4 indeksiran u novembru 2026. Cena: ~16 KB (gzip) više po stranici |
+| `www.` → bez `www` trajno (301) | `server/middleware/canonical-host.ts` | Jedna adresa sajta, linkovi sa `www` se ne gube |
+| Druga imena brenda (`alternateName`) | `app/data/site.ts` → `alternateNames` | „aciko“, „acikoresidence“, „Ацико Резиденс“ vode na isti brend i sajt |
+| IndexNow (Bing, Yandex, Seznam…) | `public/<ključ>.txt`, `scripts/indexnow.mjs`, `npm run indexnow` | Posle svake objave: Bing obiđe stranice za nekoliko sati. Bing indeks koriste ChatGPT pretraga i Copilot, Yandex ruski korisnici |
 
 Sve brojke (površine, stanje stanova, broj slobodnih, završetak) dolaze iz `app/data/*`, pa se meta opisi,
 JSON-LD, FAQ, sitemap i llms.txt sami usklade kad se promeni podatak.
@@ -25,6 +29,7 @@ JSON-LD, FAQ, sitemap i llms.txt sami usklade kad se promeni podatak.
 ### Kad se nešto promeni
 
 - **Stanje stanova** (prodat / rezervisan): `app/data/apartments.ts` → `unitStatus`, pa **`site.updated`** u `app/data/site.ts` na današnji datum.
+- Posle objave: `npm run indexnow` (Bing/Yandex) i u Search Console „Zatraži indeksiranje“ za izmenjene stranice.
 - **Profili na mrežama** (Instagram, Facebook, Google Business): dodati pune adrese u `site.sameAs` (`app/data/site.ts`).
 - Provera posle objave: [Rich Results Test](https://search.google.com/test/rich-results), [Schema validator](https://validator.schema.org), [PageSpeed Insights](https://pagespeed.web.dev).
 
@@ -43,9 +48,24 @@ Konkurencija u pretrazi (novembar 2026): portali (4zida, Nekretnine.rs, Halo ogl
 Serenity Residence, Raj Residence, Tesla Palace, Buket, Diamond Home. Portali drže prva mesta za opšte fraze, pa je
 plan: zgrada mora biti **i na portalima** (sa linkom ka sajtu), a sajt preuzima brendirane, dugačke i AI upite.
 
+## Stanje 29. 11. 2026. (sajt star ~7 dana)
+
+Google, Srbija, bez personalizacije:
+
+| Upit | Pozicija |
+| --- | --- |
+| aciko residence | **1.** (+ /stanovi 3., Stan 1 6.; Instagram i Facebook takođe na prvoj strani) |
+| acikoresidence | 1. |
+| novogradnja vrnjacka banja | nije u prvih 30 |
+| prodaja stanova vrnjacka banja | nije u prvih 20 |
+
+- Indeksirano: početna, /stanovi i deo stanova (sr i ru). Stan 4 je bio indeksiran sa ključevima umesto teksta — popravljeno, tražiti ponovno indeksiranje.
+- Prva strana za opšte fraze: portali (4zida, Nekretnine.rs, Halo oglasi, Nađi dom, KupujemProdajem) i projekti sa starijim sajtovima (Serenity, Benicassim, Diamond Home, Prestige, Pegaz Forest, V Building, Elementum, Kralj Residence).
+- AI pretraga van Google-a (Bing indeks) još ne zna za ACIKO Residence.
+
 ## Šta još treba uraditi (van koda) — po važnosti
 
-1. **Pravi broj telefona** u `app/data/contact.ts` (sada je privremeni 064 123 45 67). Ulazi i u JSON-LD i llms.txt.
+1. ~~Pravi broj telefona~~ — urađeno (063 615 805). Isti broj i adresa moraju biti na Google Business profilu i portalima.
 2. **Google Search Console**: dodati domen (DNS potvrda), poslati `https://acikoresidence.rs/sitemap.xml`, zatražiti indeksiranje početne i `/stanovi`.
 3. **Bing Webmaster Tools**: uvesti sajt iz Search Console-a i poslati sitemap. ChatGPT pretraga i Copilot koriste Bing — bez ovoga nas AI teže nalazi.
 4. **Google Business profil** za zgradu (kategorija npr. „Stambeni kompleks“ / „Housing development“): ista adresa i telefon kao na sajtu, link na sajt, 3D prikazi, fotografije sa gradilišta, redovne objave. Ovo nosi rezultate na mapi za „stanovi Vrnjačka Banja“. Posle toga link profila u `site.sameAs`.

@@ -3,15 +3,20 @@
 
 // Instagram profil brenda: link u kontaktu i footeru, a ide i u „sameAs“ ispod.
 const instagram = { handle: '@acikoresidence', url: 'https://www.instagram.com/acikoresidence/' }
+// Facebook stranica brenda (Google je već prikazuje za „aciko residence“)
+const facebook = 'https://www.facebook.com/profile.php?id=61597073184648'
 
 export const site = {
   name: 'ACIKO Residence',
+  // Kako ljudi još kucaju ime (spojeno, bez „Residence“, fonetski, ćirilicom). Ide u JSON-LD kao
+  // `alternateName`, pa Google sve ove upite vezuje za isti brend i isti sajt (i ime sajta u rezultatima).
+  alternateNames: ['ACIKO', 'AcikoResidence', 'Aciko Rezidens', 'Ацико Резиденс', 'acikoresidence.rs'],
   brandSuffix: 'Residence', // stoji uz logo ACIKO
   url: 'https://acikoresidence.rs',
 
   // Datum poslednje izmene sadržaja (ponuda, stanje stanova, tekstovi). Ide u sitemap.xml i llms.txt
   // kao „lastmod“ — pretraživači i AI asistenti po njemu znaju da je podatak svež. Menjati pri svakoj izmeni.
-  updated: '2026-11-22',
+  updated: '2026-11-29',
 
   // Adresa zgrade, ista svuda (sajt, Google Business profil, oglasi na portalima) — doslednost pomaže lokalnom SEO-u.
   address: {
@@ -32,7 +37,7 @@ export const site = {
 
   // Profili brenda na drugim mestima: Instagram, Facebook, Google Business profil, YouTube…
   // Pune adrese. Pomažu Google-u i AI asistentima da povežu brend sa sajtom (strukturisani podaci, llms.txt).
-  sameAs: [instagram.url] as string[],
+  sameAs: [instagram.url, facebook] as string[],
 
   // Google Tag Manager kontejner (tagmanager.google.com). U njemu se podešavaju Google Analytics, Google Ads
   // i Meta Pixel, bez izmene koda. Prazno = GTM se ne učitava.
