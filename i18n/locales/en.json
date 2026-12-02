@@ -321,11 +321,66 @@
     "note": "Images and floor plans are for information purposes only."
   },
   "consent": {
-    "title": "Cookies",
-    "text": "We use cookies to give you the best experience on our website.",
-    "accept": "Accept",
-    "reject": "Decline",
+    "title": "This website uses cookies",
+    "text": "We use cookies to improve your experience on the site and to show you apartment offers that interest you. You can find details about how we use cookies on the {link} page.",
+    "types": "Cookie types",
+    "necessary": "Necessary",
+    "analytics": "Statistics",
+    "marketing": "Marketing",
+    "save": "I agree",
     "settings": "Cookie settings"
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "metaTitle": "Privacy policy {'|'} ACIKO Residence",
+    "metaDescription": "What data the ACIKO Residence website collects, why and for how long, which cookies it uses and how to change your choice.",
+    "updated": "Last updated: {date}",
+    "intro": "In short: what data acikoresidence.rs collects, why, and how you can control it.",
+    "sections": [
+      {
+        "title": "Who processes the data",
+        "items": [
+          "Data is processed by the developer of the ACIKO Residence project, {address}. For any question about your data, write to {email}."
+        ]
+      },
+      {
+        "title": "What data we collect",
+        "items": [
+          "Apartment inquiry: name, phone, email, message and the apartment you are interested in. We use them only to reply and send you an offer.",
+          "Newsletter: your email, only for news about ACIKO Residence. You can unsubscribe at any time.",
+          "Inquiry from a Facebook or Instagram ad: the details you enter in the form, for the same purpose as an inquiry from the website.",
+          "We do not sell your data or share it with others for their marketing."
+        ]
+      },
+      {
+        "title": "Cookies",
+        "items": [
+          "Necessary: remember your cookie choice. Always on.",
+          "Statistics: Google Analytics. Shows how many people visit the site and which pages they view, without your name or contact details.",
+          "Marketing: Meta Pixel (Facebook and Instagram) and Google Ads. They measure whether someone sent an inquiry or called after seeing an ad, and let ads be shown to people who have already visited the site.",
+          "Statistics and marketing work only if you allow them. You can change your choice at any time with “Cookie settings” at the bottom of the page."
+        ]
+      },
+      {
+        "title": "Who else has access to the data",
+        "items": [
+          "Inquiries arrive by email through Google Workspace. Data from statistics and marketing cookies is processed by Google and Meta under their own privacy policies, partly outside Serbia."
+        ]
+      },
+      {
+        "title": "How long we keep the data",
+        "items": [
+          "We keep inquiries while the purchase is being arranged, and after that as long as regulations require. We keep your newsletter email until you unsubscribe. Your cookie choice is remembered for one year."
+        ]
+      },
+      {
+        "title": "Your rights",
+        "items": [
+          "You can ask to see your data, correct it or delete it, and withdraw your consent at any time. Just write to {email}.",
+          "If you believe your rights have been violated, you can contact the Commissioner for Information of Public Importance and Personal Data Protection of Serbia (poverenik.rs)."
+        ]
+      }
+    ]
   },
   "error": {
     "label": "Error {code}",

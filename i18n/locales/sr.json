@@ -321,11 +321,66 @@
     "note": "Slike i osnove su informativnog karaktera."
   },
   "consent": {
-    "title": "Kolačići",
-    "text": "Koristimo kolačiće kako bismo vam pružili najbolje iskustvo na sajtu.",
-    "accept": "Prihvatam",
-    "reject": "Odbijam",
+    "title": "Ovaj sajt koristi kolačiće",
+    "text": "Kolačiće koristimo da bismo poboljšali vaše iskustvo na sajtu i prikazali vam ponude stanova koje vas zanimaju. Detalje o upotrebi kolačića možete pogledati na stranici {link}.",
+    "types": "Vrste kolačića",
+    "necessary": "Neophodni",
+    "analytics": "Statistika",
+    "marketing": "Marketing",
+    "save": "Slažem se",
     "settings": "Podešavanja kolačića"
+  },
+  "privacy": {
+    "title": "Politika privatnosti",
+    "metaTitle": "Politika privatnosti {'|'} ACIKO Residence",
+    "metaDescription": "Koje podatke prikuplja sajt ACIKO Residence, zašto i koliko dugo ih čuva, koje kolačiće koristi i kako da promenite izbor.",
+    "updated": "Poslednja izmena: {date}",
+    "intro": "Ukratko: koje podatke sajt acikoresidence.rs prikuplja, zašto, i kako možete da ih kontrolišete.",
+    "sections": [
+      {
+        "title": "Ko obrađuje podatke",
+        "items": [
+          "Podatke obrađuje investitor projekta ACIKO Residence, {address}. Za sva pitanja o vašim podacima pišite na {email}."
+        ]
+      },
+      {
+        "title": "Koje podatke prikupljamo",
+        "items": [
+          "Upit za stan: ime, telefon, e-pošta, poruka i stan koji vas zanima. Koristimo ih samo da vam odgovorimo i pošaljemo ponudu.",
+          "Prijava na novosti: e-pošta, samo za vesti o ACIKO Residence. Odjava je moguća u svakom trenutku.",
+          "Upit iz oglasa na Facebook-u ili Instagram-u: podaci koje sami upišete u formu, za istu svrhu kao upit sa sajta.",
+          "Podatke ne prodajemo i ne ustupamo drugima za njihov marketing."
+        ]
+      },
+      {
+        "title": "Kolačići",
+        "items": [
+          "Neophodni: pamte vaš izbor kolačića. Uvek su uključeni.",
+          "Statistika: Google Analytics. Pokazuje koliko ljudi posećuje sajt i koje stranice gleda, bez vašeg imena i kontakta.",
+          "Marketing: Meta Pixel (Facebook i Instagram) i Google Ads. Mere da li je neko posle oglasa poslao upit ili pozvao, i omogućavaju da oglase vide ljudi koji su već posetili sajt.",
+          "Statistika i marketing rade samo ako ih odobrite. Izbor možete da promenite u svakom trenutku preko „Podešavanja kolačića“ u dnu stranice."
+        ]
+      },
+      {
+        "title": "Ko još ima pristup podacima",
+        "items": [
+          "Upiti stižu e-poštom preko Google Workspace-a. Podatke iz kolačića za statistiku i marketing obrađuju Google i Meta, po svojim pravilima privatnosti, delom i van Srbije."
+        ]
+      },
+      {
+        "title": "Koliko dugo čuvamo podatke",
+        "items": [
+          "Upite čuvamo dok traje dogovor oko kupovine, a posle toga onoliko koliko nalažu propisi. E-poštu za novosti čuvamo dok se ne odjavite. Izbor kolačića pamtimo godinu dana."
+        ]
+      },
+      {
+        "title": "Vaša prava",
+        "items": [
+          "Možete da zatražite uvid u svoje podatke, njihovu ispravku ili brisanje, i da povučete pristanak u svakom trenutku. Dovoljno je da pišete na {email}.",
+          "Ako smatrate da su vam prava povređena, možete se obratiti Povereniku za informacije od javnog značaja i zaštitu podataka o ličnosti (poverenik.rs)."
+        ]
+      }
+    ]
   },
   "error": {
     "label": "Greška {code}",

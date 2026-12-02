@@ -9,6 +9,7 @@ const nav = useNavigation()
 const contact = useContact()
 const year = new Date().getFullYear()
 const track = useTrack()
+const localePath = useLocalePath()
 // „Podešavanja kolačića“: ponovo otvara baner, da posetilac može da promeni izbor (components/CookieBanner.vue)
 const { reopen: openCookieSettings } = useConsent()
 
@@ -51,6 +52,9 @@ const creditUrl = `https://www.omniit.rs/?${new URLSearchParams({
       <div class="footer__base">
         <p>{{ t('footer.rights', { year }) }}</p>
         <p>{{ t('footer.note') }}</p>
+        <p>
+          <NuxtLink :to="localePath('/politika-privatnosti')" class="footer__link">{{ t('privacy.title') }}</NuxtLink>
+        </p>
         <p>
           <button type="button" class="footer__link" @click="openCookieSettings">{{ t('consent.settings') }}</button>
         </p>

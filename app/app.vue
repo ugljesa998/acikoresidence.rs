@@ -54,6 +54,14 @@ if (site.gtmId && !import.meta.dev) {
   })
 }
 
+// Meta Pixel (oglasi na Facebook-u i Instagram-u): samo na pravom sajtu i samo uz pristanak na kolačiće.
+// Vidi utils/metaPixel.ts.
+if (site.metaPixelId && !import.meta.dev) {
+  useHead({
+    script: [{ key: 'meta-pixel', innerHTML: metaPixelBootScript(site.metaPixelId) }],
+  })
+}
+
 // Uvodna maska (components/SiteLoader.vue): skripta mora biti prva u <head>, pre prvog crtanja stranice,
 // da maska bude tu od prvog trenutka (inače bi se na tren videla stranica bez slike). Vidi utils/loader.ts.
 useHead({

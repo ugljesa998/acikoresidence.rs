@@ -39,9 +39,13 @@ export const site = {
   // Pune adrese. Pomažu Google-u i AI asistentima da povežu brend sa sajtom (strukturisani podaci, llms.txt).
   sameAs: [instagram.url, facebook] as string[],
 
-  // Google Tag Manager kontejner (tagmanager.google.com). U njemu se podešavaju Google Analytics, Google Ads
-  // i Meta Pixel, bez izmene koda. Prazno = GTM se ne učitava.
+  // Google Tag Manager kontejner (tagmanager.google.com). U njemu se podešavaju Google Analytics i Google Ads,
+  // bez izmene koda. Prazno = GTM se ne učitava.
   gtmId: 'GTM-KGHKKZWV',
+
+  // Meta Pixel (Events Manager, portfolio „ACIKO Residence“, dataset „ACIKO Residence sajt“). Ubačen u kod, ne
+  // kroz GTM, da se učitava samo uz pristanak na kolačiće (utils/metaPixel.ts). Prazno = Pixel se ne učitava.
+  metaPixelId: '1628467982356392',
 } as const
 
 // Jezici sajta — koriste ih nuxt.config.ts (i18n) i sitemap.xml.
