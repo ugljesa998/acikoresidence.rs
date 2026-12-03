@@ -5,6 +5,8 @@
 const instagram = { handle: '@acikoresidence', url: 'https://www.instagram.com/acikoresidence/' }
 // Facebook stranica brenda (Google je već prikazuje za „aciko residence“)
 const facebook = 'https://www.facebook.com/profile.php?id=61597073184648'
+// Google Business profil zgrade (Google Maps, „cid“ = trajni ID profila; kgmid /g/11p394l_td)
+export const googleBusiness = 'https://maps.google.com/?cid=13351767001118658796'
 
 export const site = {
   name: 'ACIKO Residence',
@@ -37,7 +39,7 @@ export const site = {
 
   // Profili brenda na drugim mestima: Instagram, Facebook, Google Business profil, YouTube…
   // Pune adrese. Pomažu Google-u i AI asistentima da povežu brend sa sajtom (strukturisani podaci, llms.txt).
-  sameAs: [instagram.url, facebook] as string[],
+  sameAs: [instagram.url, facebook, googleBusiness] as string[],
 
   // Google Tag Manager kontejner (tagmanager.google.com). U njemu se podešavaju Google Analytics i Google Ads,
   // bez izmene koda. Prazno = GTM se ne učitava.

@@ -1,10 +1,11 @@
 // Sekcija Lokacija — samo podaci. Tekstovi su u i18n/locales/*.json pod `location`.
 
-// Zgrada: Google Maps lokacija koju je poslao investitor.
+// Zgrada: koordinate sa Google Maps lokacije koju je poslao investitor.
+// `mapsUrl` otvara Google Business profil zgrade (ocene, poziv, ruta), ne samo tačku na mapi.
 export const building = {
   lat: 43.6288871,
   lon: 20.900344,
-  mapsUrl: 'https://maps.app.goo.gl/bqezizRTzYq1zBmt6',
+  mapsUrl: 'https://maps.google.com/?cid=13351767001118658796',
   centerWalkMinutes: 12, // do centra Banje, prema investitoru (naslov sekcije)
 } as const
 
